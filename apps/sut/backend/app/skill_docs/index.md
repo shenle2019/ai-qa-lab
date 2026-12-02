@@ -69,6 +69,7 @@ title: Skills 手册
 | --- | --- | --- |
 | shenle-api-record | 111 | A |
 | shenle-device-record | 111 | A |
+| shenle-platform-kit | 111 | A |
 | shenle-report-generate-html | 111 | A |
 | shenle-test-plan-generator | 111 | A |
 | playwright-cli | 109 | A |
