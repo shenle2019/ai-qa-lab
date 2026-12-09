@@ -1,0 +1,27 @@
+services:
+  # Render Blueprint（可选路径）。
+  # 部署：把这个文件放在仓库根，Render 里 New → Blueprint → 选这个仓库即可。
+  #
+  # 注意：Render 免费层**没有持久盘**，容器里的 SQLite（/app/data/sut.db）
+  # 每次部署/重启都会重置成种子数据。只适合给人看演示。
+  # 要长期保存数据，二选一：
+  #   1. 给这个服务加 Disk（付费），挂到 /app/data
+  #   2. 换 PostgreSQL，把 DATABASE_URL 指过去（需要改 backend 的连接串）
+  - type: web
+    name: ai-qa-lab
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: production
+      # Render 会自动生成一个随机访问密钥，UI 里「访问密钥」填这个值
+      - key: APP_API_KEY
+        generateValue: true
+      - key: SEED_DEMO
+        value: "1"
+      - key: DEEPSEEK_API_KEY
+        sync: false

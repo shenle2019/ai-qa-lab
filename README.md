@@ -4,6 +4,11 @@ AI-powered full-stack QA test platform. One runnable system under test (SUT), la
 
 面向 AI 时代的全栈测试开发项目：一套可运行的被测系统、分层测试套件与测试平台，覆盖接口、Web、App、性能与 Agent/大模型评测。
 
+## 跑起来 / 部署
+
+- 本机常驻（当前主用）：http://127.0.0.1:8000/ui/ ，计划任务 AiQaLab 开机自启、崩溃自愈、重启时自动同步代码并重建前端
+- 三条部署路径、日志位置、排查表：见 [docs/DEPLOY.md](docs/DEPLOY.md)
+
 ## Status
 
 | Module | Status |
