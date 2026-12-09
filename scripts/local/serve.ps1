@@ -26,6 +26,19 @@ $LogDir = Join-Path $RepoRoot "logs"
 if (-not (Test-Path $LogDir)) { New-Item -ItemType Directory -Path $LogDir | Out-Null }
 $LogFile = Join-Path $LogDir "local.log"
 
+
+function Invoke-Native([string]$FilePath, [string[]]$Arguments) {
+    # 原生程序（git/npm）会把进度写到 stderr，$ErrorActionPreference=Stop 会把它当异常。
+    # 这里统一降级为 Continue 并把 stderr 合并进输出，只靠退出码判断成败。
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $out = & $FilePath @Arguments 2>&1
+        return [pscustomobject]@{ Output = $out; Code = $LASTEXITCODE }
+    }
+    finally { $ErrorActionPreference = $prev }
+}
+
 function Write-Log([string]$Message) {
     $line = "{0}  {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $Message
     $line | Tee-Object -FilePath $LogFile -Append | Out-Host
@@ -36,11 +49,14 @@ Write-Log "=== 启动本地服务（端口 $Port）repo=$RepoRoot ==="
 # ---------- 1. 同步代码 ----------
 if (-not $SkipSync) {
     try {
-        $branch = (& git rev-parse --abbrev-ref HEAD 2>$null).Trim()
-        $dirty = (& git status --porcelain 2>$null)
+        $branch = (Invoke-Native "git" @("rev-parse", "--abbrev-ref", "HEAD")).Output | Select-Object -First 1
+        $branch = "$branch".Trim()
+        $dirty = (Invoke-Native "git" @("status", "--porcelain")).Output
         if ($branch -eq "main" -and -not $dirty) {
             Write-Log "git pull --ff-only origin main"
-            & git pull --ff-only origin main 2>&1 | ForEach-Object { Write-Log "  git: $_" }
+            $res = Invoke-Native "git" @("pull", "--ff-only", "origin", "main")
+            $res.Output | ForEach-Object { Write-Log "  git: $_" }
+            if ($res.Code -ne 0) { Write-Log "git pull 退出码 $($res.Code)，继续用现有代码" }
         }
         elseif ($dirty) {
             Write-Log "工作区有未提交改动，跳过 git pull（branch=$branch）"
@@ -79,8 +95,9 @@ if (-not $SkipBuild) {
         Write-Log "npm run build（cwd=apps\sut\frontend）"
         Push-Location $FrontendDir
         try {
-            & npm run build 2>&1 | ForEach-Object { Write-Log "  npm: $_" }
-            if ($LASTEXITCODE -ne 0) { throw "npm run build 退出码 $LASTEXITCODE" }
+            $build = Invoke-Native "npm" @("run", "build")
+            $build.Output | ForEach-Object { Write-Log "  npm: $_" }
+            if ($build.Code -ne 0) { throw "npm run build 退出码 $($build.Code)" }
         }
         finally { Pop-Location }
         Write-Log "前端构建完成"
