@@ -12,7 +12,7 @@ title: shenle-api-record
 
 技能自带的触发描述：
 
-> 通过 mitmproxy 录制 HTTP/HTTPS 接口流量的技能。当用户想要把浏览器、手机 H5、APP 或桌面应用的接口流量抓到本地批次目录（rawNN.json），供后续 AI 分析 / 生成接口文档 / 生成测试用例时，使用本技能。典型触发词：「帮我录一下接口」「抓一下 API」「录制 APP 接口」「手机抓
+> "需要抓取接口请求并沉淀成可执行的接口资产或用例时时使用。支持 api-record, 抓包, 代理, 证书, 请求模板 相关操作；Use when the task involves api-record / 抓包 / 代理 / 证书 / 请求模板."
 
 ## 核心功能
 
@@ -40,20 +40,3 @@ shenle-api-record check
 
 - 单跑记录：[shenle-api-record 单跑记录](/labs/skills/api-record)
 - 返回：[Skills 手册](/kb/skills/)
-
-## 评分（skill-judge）
-
-总分 **111 / 120**（≥108 为 A 级），按 skill-judge 八维逐项打分：
-
-| 维度 | 得分 | 满分 |
-| --- | --- | --- |
-| D1 知识增量 | 17 | 20 |
-| D2 心智与流程 | 15 | 15 |
-| D3 反模式 | 13 | 15 |
-| D4 规格 | 15 | 15 |
-| D5 渐进披露 | 14 | 15 |
-| D6 自由度 | 12 | 15 |
-| D7 模式识别 | 10 | 10 |
-| D8 实用可用性 | 15 | 15 |
-
-判定：✅ 达标，规范条数见 `docs/skill-scores.json`。

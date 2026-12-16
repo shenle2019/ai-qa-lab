@@ -12,11 +12,11 @@ title: shenle-web-cli
 
 技能自带的触发描述：
 
-> 通过自然语言驱动 Chromium 跑 WEB 测试用例。典型触发词：「用 shenle-web-cli 跑这个用例」「AI 执行登录流程」「自动化点这个按钮」「在搜索框里输入」「自动截图取证」「截一下当前页面」「点击「提交」按钮」「滚动到列表底部」「断言当前 URL」「跑一轮回归」「回放这个测试」。本技能封装 `sh
+> "需要用自然语言描述在网页上点击、输入、截图并读回页面状态时时使用。支持 web-cli, 浏览器, navigate, screenshot, 视觉定位 相关操作；Use when the task involves web-cli / 浏览器 / navigate / screenshot / 视觉定位."
 
 ## 核心功能
 
-- 子命令：`start / close / navigate / screenshot / click / input / scroll / get / url / title / batch`（`batch` 一次截图 + 一次识别 + 顺序多动作）
+- 子命令：`start / navigate / screenshot / click / input / get / scroll / url / title / close`
 - `start --headless --port N` 起后台浏览器并把端口写进 state.json，后续命令自动复用
 - `click "描述"` / `input "描述" "文本"` 收自然语言，不写选择器
 
@@ -43,20 +43,3 @@ shenle-web-cli close
 
 - 单跑记录：[shenle-web-cli 单跑记录](/labs/skills/web-cli)
 - 返回：[Skills 手册](/kb/skills/)
-
-## 评分（skill-judge）
-
-总分 **109 / 120**（≥108 为 A 级），按 skill-judge 八维逐项打分：
-
-| 维度 | 得分 | 满分 |
-| --- | --- | --- |
-| D1 知识增量 | 17 | 20 |
-| D2 心智与流程 | 15 | 15 |
-| D3 反模式 | 13 | 15 |
-| D4 规格 | 15 | 15 |
-| D5 渐进披露 | 12 | 15 |
-| D6 自由度 | 12 | 15 |
-| D7 模式识别 | 10 | 10 |
-| D8 实用可用性 | 15 | 15 |
-
-判定：✅ 达标，规范条数见 `docs/skill-scores.json`。

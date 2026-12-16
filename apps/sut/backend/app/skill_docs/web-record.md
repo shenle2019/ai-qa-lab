@@ -12,7 +12,7 @@ title: shenle-web-record
 
 技能自带的触发描述：
 
-> 通过 Playwright（Chromium）录制网页的技能。当用户想要录制、抓取、截图保存某个网页的 UI（截图 + DOM/a11y 快照），并保存到本地批次目录供后续 AI 分析时，使用本技能。典型触发词：「帮我录制」「截一下」「抓一下页面」「截图保存」「采集信息」「录一下后台」「截一下首页」。技能会依次完成：环
+> "需要在真实浏览器里录制操作步骤并导出可回放的脚本时时使用。支持 record, 录制, SNAP, 回放, 步骤 相关操作；Use when the task involves record / 录制 / SNAP / 回放 / 步骤."
 
 ## 核心功能
 
@@ -39,20 +39,3 @@ shenle-web-record record https://example.com
 
 - 单跑记录：[shenle-web-record 单跑记录](/labs/skills/web-record)
 - 返回：[Skills 手册](/kb/skills/)
-
-## 评分（skill-judge）
-
-总分 **109 / 120**（≥108 为 A 级），按 skill-judge 八维逐项打分：
-
-| 维度 | 得分 | 满分 |
-| --- | --- | --- |
-| D1 知识增量 | 17 | 20 |
-| D2 心智与流程 | 15 | 15 |
-| D3 反模式 | 13 | 15 |
-| D4 规格 | 15 | 15 |
-| D5 渐进披露 | 12 | 15 |
-| D6 自由度 | 12 | 15 |
-| D7 模式识别 | 10 | 10 |
-| D8 实用可用性 | 15 | 15 |
-
-判定：✅ 达标，规范条数见 `docs/skill-scores.json`。

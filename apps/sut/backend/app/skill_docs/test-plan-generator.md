@@ -12,7 +12,7 @@ title: shenle-test-plan-generator
 
 技能自带的触发描述：
 
-> 对话式引导生成 AIQE 自动化测试计划（plan）。触发场景：用户说"生成测试计划"、"新建测试计划"、"做一个 plan"、"编排一个测试计划"、"把这些 flow 串成一个计划" 等。核心职责：扫描当前项目的 AI-自动化测试编排 目录，列出 ID+name 让用户挑选（或用户直接指定 ID/title），按用户
+> "需要从需求或接口清单生成测试计划、拆出用例范围与排期时时使用。支持 plan, 用例范围, 优先级, 排期, 风险 相关操作；Use when the task involves plan / 用例范围 / 优先级 / 排期 / 风险.。触发词：cli / record / runner / adapter / sk
 
 ## 核心功能
 
@@ -39,20 +39,3 @@ title: shenle-test-plan-generator
 
 - 单跑记录：[shenle-test-plan-generator 单跑记录](/labs/skills/test-plan-generator)
 - 返回：[Skills 手册](/kb/skills/)
-
-## 评分（skill-judge）
-
-总分 **111 / 120**（≥108 为 A 级），按 skill-judge 八维逐项打分：
-
-| 维度 | 得分 | 满分 |
-| --- | --- | --- |
-| D1 知识增量 | 17 | 20 |
-| D2 心智与流程 | 15 | 15 |
-| D3 反模式 | 13 | 15 |
-| D4 规格 | 15 | 15 |
-| D5 渐进披露 | 14 | 15 |
-| D6 自由度 | 12 | 15 |
-| D7 模式识别 | 10 | 10 |
-| D8 实用可用性 | 15 | 15 |
-
-判定：✅ 达标，规范条数见 `docs/skill-scores.json`。
